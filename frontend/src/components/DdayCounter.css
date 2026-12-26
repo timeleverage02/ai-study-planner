@@ -52,6 +52,27 @@
   font-size: 15px;
 }
 
+/* D-7부터 D-DAY까지(urgent) 큰 숫자와 목록 배지를 점멸 */
+/* 카드 전체에도 dday--urgent가 붙으므로, 배지는 자기 항목이 urgent일 때만(>) */
+.dday--urgent .dday__count,
+.dday--urgent > .dday__badge {
+  animation: dday-blink 1s ease-in-out infinite;
+}
+
+@keyframes dday-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* 움직임 줄이기를 켠 사용자에게는 점멸하지 않음 */
+@media (prefers-reduced-motion: reduce) {
+  .dday--urgent .dday__count,
+  .dday--urgent > .dday__badge {
+    animation: none;
+  }
+}
+
 .dday__form {
   display: grid;
   gap: 12px;
