@@ -128,74 +128,68 @@ export default function DdayCounter() {
   }
 
   return (
-    <section className={`dday dday--${hero.tone}`} aria-label="시험 D-Day 카운터">
-      <div className="dday__hero">
-        <span className="dday__title">{next?.name || '다가오는 시험'}</span>
+    <section className={`card dday dday--${hero.tone}`} aria-label="시험 D-Day 카운터">
+      <h2>⏰ 시험 D-Day</h2>
+
+      <form className="row" onSubmit={saveExam}>
+        <input
+          ref={nameInput}
+          type="text"
+          aria-label="시험 이름"
+          value={name}
+          required
+          pattern=".*\S.*"
+          maxLength={30}
+          placeholder="시험 이름 (예: 정보처리기사)"
+          onChange={(e) => setName(e.target.value)}
+        />
+        <input type="date" aria-label="시험 날짜" value={date} required
+          onChange={(e) => setDate(e.target.value)} />
+        <button type="submit" className="primary">
+          {editingId ? '수정 저장' : '시험 추가'}
+        </button>
+        {editingId && (
+          <button type="button" onClick={resetForm}>
+            취소
+          </button>
+        )}
+      </form>
+
+      <p className="dday__next">
+        {next ? next.name || '이름 없는 시험' : '다가오는 시험'}{' '}
         <strong className="dday__count">{hero.label}</strong>
         <span className="dday__caption">{hero.caption}</span>
-      </div>
+      </p>
 
       {sorted.length > 0 && (
-        <ul className="dday__list">
+        <ul className="list">
           {sorted.map((exam) => {
             const { label, tone } = describe(today, exam.date);
             return (
-              <li key={exam.id} className={`dday__item dday--${tone}`}
+              <li key={exam.id} className={`item row dday--${tone}`}
                 aria-current={exam.id === editingId || undefined}>
                 <span className="dday__badge">{label}</span>
-                <span className="dday__info">
-                  <span className="dday__name">{exam.name || '이름 없는 시험'}</span>
-                  <time dateTime={exam.date}>{exam.date}</time>
-                </span>
+                <span className="item__title">{exam.name || '이름 없는 시험'}</span>
+                <time className="item__meta" dateTime={exam.date}>{exam.date}</time>
                 <button
                   type="button"
-                  className="dday__icon"
                   aria-label={`${exam.name || '이름 없는 시험'} 수정`}
                   onClick={() => startEdit(exam)}
                 >
-                  ✎
+                  수정
                 </button>
                 <button
                   type="button"
-                  className="dday__icon dday__delete"
                   aria-label={`${exam.name || '이름 없는 시험'} 삭제`}
                   onClick={() => deleteExam(exam.id)}
                 >
-                  ✕
+                  삭제
                 </button>
               </li>
             );
           })}
         </ul>
       )}
-
-      <form className="dday__form" onSubmit={saveExam}>
-        <label>
-          시험 이름
-          <input
-            ref={nameInput}
-            type="text"
-            value={name}
-            required
-            pattern=".*\S.*"
-            maxLength={30}
-            placeholder="예: 정보처리기사"
-            onChange={(e) => setName(e.target.value)}
-          />
-        </label>
-        <label>
-          시험 날짜
-          <input type="date" value={date} required onChange={(e) => setDate(e.target.value)} />
-        </label>
-        <button type="submit" className="dday__add">
-          {editingId ? '수정 저장' : '시험 추가'}
-        </button>
-        {editingId && (
-          <button type="button" className="dday__cancel" onClick={resetForm}>
-            취소
-          </button>
-        )}
-      </form>
     </section>
   );
 }
