@@ -32,6 +32,11 @@ export type NoteInput = {
   content: string;
 };
 
+export type Answer = {
+  answer: string;
+  sources: { id: number; title: string; score: number }[];
+};
+
 async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
   let res: Response;
   try {
@@ -68,4 +73,5 @@ export const noteApi = {
 export const aiApi = {
   summarize: (noteId: number) =>
     request<{ summary: string }>('POST', '/api/ai/summary', { noteId }),
+  ask: (question: string) => request<Answer>('POST', '/api/ai/ask', { question }),
 };

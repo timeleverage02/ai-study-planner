@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type React from 'react';
 import { aiApi, noteApi } from '../api';
 import type { Note } from '../api';
+import NoteQnA from '../components/NoteQnA';
 
 type ItemProps = {
   note: Note;
@@ -102,6 +103,8 @@ export default function NotePage() {
 
   return (
     <>
+      <NoteQnA />
+
       {writing && (
         <form className="card" onSubmit={addNote}>
           <h2>📝 노트 작성</h2>
