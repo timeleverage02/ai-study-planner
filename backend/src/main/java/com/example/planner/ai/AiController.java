@@ -21,4 +21,9 @@ public class AiController {
 	public SummaryResponse summary(@Valid @RequestBody SummaryRequest request) {
 		return new SummaryResponse(aiService.summarizeNote(request.noteId()));
 	}
+
+	@PostMapping("/ask")
+	public AskResponse ask(@Valid @RequestBody AskRequest request) {
+		return aiService.ask(request.question());
+	}
 }

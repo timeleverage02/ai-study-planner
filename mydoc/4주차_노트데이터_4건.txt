@@ -1,0 +1,14 @@
+curl -s -X POST localhost:8080/api/notes -H "Content-Type: application/json" \
+  -d '{"title":"트랜잭션과 ACID","subject":"DB","content":"트랜잭션은 DB 작업의 논리적 단위다. 원자성은 전부 성공 또는 전부 실패를 뜻한다. 일관성은 규칙을 유지하는 것, 고립성은 동시 실행 간 간섭 방지, 지속성은 커밋 후 영구 저장이다."}'
+
+# ② 요약 (1을 ①에서 확인한 id로)
+curl -s -X POST localhost:8080/api/ai/summary -H "Content-Type: application/json" -d '{"noteId":1}'
+
+curl -s -X POST localhost:8080/api/notes -H "Content-Type: application/json" \
+  -d '{"title":"트랜잭션 격리 수준","subject":"DB","content":"격리 수준은 READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE 네 가지다. MariaDB InnoDB의 기본 격리 수준은 REPEATABLE READ다. 팬텀 리드는 SERIALIZABLE에서 완전히 막힌다."}'
+
+curl -s -X POST localhost:8080/api/notes -H "Content-Type: application/json" \
+  -d '{"title":"B+트리 인덱스","subject":"DB","content":"B+트리는 리프 노드끼리 연결되어 범위 검색에 유리하다. 인덱스는 조회를 빠르게 하지만 쓰기 성능을 떨어뜨린다."}'
+
+curl -s -X POST localhost:8080/api/notes -H "Content-Type: application/json" \
+  -d '{"title":"프로세스와 스레드","subject":"OS","content":"프로세스는 독립된 메모리 공간을 가지며 스레드는 프로세스 안에서 메모리를 공유한다. 컨텍스트 스위칭 비용은 스레드가 더 작다."}'

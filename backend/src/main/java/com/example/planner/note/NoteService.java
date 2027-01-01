@@ -24,6 +24,11 @@ public class NoteService {
 		return noteRepository.findAll(sort).stream().map(NoteResponse::from).toList();
 	}
 
+	/** AI 질문의 노트 검색에서 사용한다. */
+	public List<StudyNote> findAllEntities() {
+		return noteRepository.findAll();
+	}
+
 	public NoteResponse findById(Long id) {
 		return NoteResponse.from(getEntity(id));
 	}

@@ -14,6 +14,7 @@
 | POST | `/api/notes` | `NoteRequest` | 201 `Note` |
 | DELETE | `/api/notes/{id}` | - | 204 |
 | POST | `/api/ai/summary` | `{noteId}` | 200 `{summary}` |
+| POST | `/api/ai/ask` | `{question}` | 200 `{answer, sources}` |
 | GET | `/actuator/health` | - | 200 `{status}` |
 
 ## 타입
@@ -23,6 +24,8 @@
   - `status`를 생략하면 등록 시 `TODO`, 수정 시 기존 값 유지
 - `NoteRequest`: `title`(필수, 100자), `subject`(50자), `content`(필수, 20000자)
 - `status`: `TODO` | `DOING` | `DONE`
+- `question`: 필수, 500자
+- `sources`: `{id, title, score}[]`. 답변에 인용된 노트만 검색 점수 순
 
 ## 오류
 - 400: 입력값 오류. 검증 실패는 `detail`에 메시지, `errors`에 필드별 메시지

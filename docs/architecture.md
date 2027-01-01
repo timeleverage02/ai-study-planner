@@ -10,6 +10,7 @@ AI 요약은 Spring Boot가 Gemini API를 호출한다. API 키는 백엔드에�
 | `task` | 할 일 등록·조회·수정·상태 변경·삭제 |
 | `note` | 공부 노트 작성·조회·삭제 |
 | `ai` | 노트 요약, 프롬프트, `LlmClient` 인터페이스 |
+| `ai.rag` | 노트 질문용 검색과 본문 구간 자르기 |
 | `ai.gemini` | `LlmClient`의 Gemini 구현 |
 | `common` | 예외 처리, JSON 입력 검증 설정 |
 
